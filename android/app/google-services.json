@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "406802654960",
+    "project_id": "joggapp-db032",
+    "storage_bucket": "joggapp-db032.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:406802654960:android:4b3c1965a9077fbd634435",
+        "android_client_info": {
+          "package_name": "com.example.joggapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "406802654960-mufq6vjuhd2nns5ivf9d3t4hfscaj262.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.joggapp",
+            "certificate_hash": "74e2908744b8a66b0ae6fee4e6df7b16242da106"
+          }
+        },
+        {
+          "client_id": "406802654960-9qlhpbk9rmcmi1t80vk5ga7ce776ujcm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCaKHRXS6T3KDcrYPsLKW5AvtbgKBnsPcM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "406802654960-9qlhpbk9rmcmi1t80vk5ga7ce776ujcm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "406802654960-idkevisqk8s49jis3t4jem0abhl1nl9q.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.joggapp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
