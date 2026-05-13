@@ -119,6 +119,9 @@ class AuthService extends ChangeNotifier {
     try {
       print("START GOOGLE LOGIN");
 
+      // clear old session
+      await _googleSignIn.signOut();
+
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
 
       print("USER: $googleUser");
@@ -152,44 +155,4 @@ class AuthService extends ChangeNotifier {
       return null;
     }
   }
-
-  // Future<User?> signInWithFacebook() async {
-  //   try {
-  //     final LoginResult result = await FacebookAuth.instance.login();
-
-  //     if (result.status != LoginStatus.success) {
-  //       return null;
-  //     }
-
-  //     final OAuthCredential credential = FacebookAuthProvider.credential(
-  //       result.accessToken!.tokenString,
-  //     );
-
-  //     final userCredential = await _auth.signInWithCredential(credential);
-
-  //     _user = userCredential.user;
-
-  //     if (_user != null) {
-  //       await FirebaseFirestore.instance
-  //           .collection("users")
-  //           .doc(_user!.uid)
-  //           .set({
-  //             "name": _user!.displayName,
-  //             "email": _user!.email,
-  //             "photo": _user!.photoURL,
-  //           }, SetOptions(merge: true));
-
-  //       await _firestore.logActivity(_user!.uid, "facebook_login");
-
-  //       await _saveToken();
-  //     }
-
-  //     notifyListeners();
-
-  //     return _user;
-  //   } catch (e) {
-  //     print("FACEBOOK LOGIN ERROR: $e");
-  //     return null;
-  //   }
-  // }
 }

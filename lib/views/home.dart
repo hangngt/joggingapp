@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:joggapp/core/color.dart';
@@ -49,33 +50,27 @@ class _HomescreenState extends State<Homescreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         elevation: 0,
-        title: FutureBuilder<String>(
-          future: Database().getUsername(),
-          builder: (context, snapshot) {
-            final name = snapshot.data ?? "Guest";
 
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Hello",
-                  style: TextStyle(fontSize: 20, color: TColor.btncolor),
-                ),
-                Text(
-                  name,
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: TColor.textprimary,
-                  ),
-                ),
-              ],
-            );
-          },
+        title: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Hello",
+              style: TextStyle(fontSize: 20, color: TColor.btncolor),
+            ),
+
+            Text(
+              FirebaseAuth.instance.currentUser?.displayName ?? "Guest",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: TColor.textprimary,
+              ),
+            ),
+          ],
         ),
 
-        // LOGOUT
         actions: [
           IconButton(
             icon: const Icon(Icons.logout, color: Colors.red),
